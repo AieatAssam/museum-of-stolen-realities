@@ -28,11 +28,11 @@ jobs:
           - { preset: macOS, dir: macos, file: MuseumOfStolenRealities.zip }
           - { preset: Web, dir: web, file: index.html }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Cache Godot and export templates
         id: godot
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/godot
@@ -71,7 +71,7 @@ jobs:
 
       - name: Upload desktop build
         if: matrix.preset != 'Web'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.dir }}
           path: build/${{ env.GAME }}-${{ matrix.dir }}.zip
@@ -79,7 +79,7 @@ jobs:
 
       - name: Upload web build for Pages
         if: matrix.preset == 'Web'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: build/web
 
@@ -95,7 +95,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   release:
     name: GitHub release
@@ -105,7 +105,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
